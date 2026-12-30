@@ -1,0 +1,765 @@
+/* ── Cineflix Desktop Live TV & Sports Split Layout ────────────────────────── */
+
+.livetv-container {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg, #13111c);
+  color: #fff;
+  padding: 16px 20px;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LEFT COLUMN: Big Cinema Video Player & Category Hub (~65% width)
+   ══════════════════════════════════════════════════════════════════════════ */
+.livetv-left-col {
+  flex: 1.8;
+  min-width: 580px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.livetv-left-col::-webkit-scrollbar {
+  width: 5px;
+}
+.livetv-left-col::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+/* ── Cinema Video Player (Much Bigger) ───────────────────────────────────── */
+.livetv-player-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+  margin-bottom: 16px;
+}
+
+.livetv-player-wrapper:fullscreen,
+.livetv-player-wrapper:-webkit-full-screen {
+  border-radius: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  border: none !important;
+  aspect-ratio: auto !important;
+  max-height: 100vh !important;
+}
+
+.livetv-player-wrapper:fullscreen .livetv-video,
+.livetv-player-wrapper:-webkit-full-screen .livetv-video {
+  border-radius: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.livetv-player-wrapper.controls-hidden,
+.livetv-player-wrapper.hide-cursor {
+  cursor: none !important;
+}
+
+.livetv-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.livetv-player-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.82) 0%,
+    transparent 28%,
+    transparent 72%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+}
+
+.livetv-player-overlay.show-controls {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Top bar overlay */
+.livetv-overlay-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+}
+
+.livetv-channel-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.livetv-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e50914;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(229, 9, 20, 0.6);
+}
+
+.livetv-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  animation: pulse-live 1.4s infinite ease-in-out;
+}
+
+@keyframes pulse-live {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.8; }
+}
+
+.livetv-overlay-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.livetv-overlay-genre {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Center status: Buffering & Error */
+.livetv-center-status {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.livetv-buffering-spinner {
+  width: 46px;
+  height: 46px;
+  border: 3.5px solid rgba(229, 9, 20, 0.2);
+  border-top-color: #e50914;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  box-shadow: 0 0 16px rgba(229, 9, 20, 0.4);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.livetv-error-card {
+  background: rgba(26, 23, 38, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 16px 24px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+  max-width: 360px;
+}
+
+.livetv-error-icon {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.livetv-error-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.livetv-error-subtitle {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 14px;
+}
+
+.livetv-error-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.livetv-btn-retry {
+  background: #e50914;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.livetv-btn-retry:hover {
+  background: #ff1e2b;
+}
+
+.livetv-btn-next {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Bottom Controls */
+.livetv-overlay-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+}
+
+.livetv-ctrl-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.livetv-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.livetv-volume-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.livetv-volume-slider {
+  width: 75px;
+  accent-color: #e50914;
+  cursor: pointer;
+}
+
+.livetv-quality-box {
+  position: relative;
+  margin-left: auto;
+}
+
+.livetv-quality-btn {
+  background: rgba(229, 9, 20, 0.25);
+  border: 1px solid #e50914;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.livetv-quality-btn:hover {
+  background: rgba(229, 9, 20, 0.4);
+}
+
+.livetv-quality-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  background: rgba(26, 23, 38, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 5px 0;
+  min-width: 95px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+  z-index: 50;
+}
+
+.livetv-quality-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+}
+
+.livetv-quality-item:hover {
+  background: rgba(229, 9, 20, 0.25);
+  color: #fff;
+}
+
+.livetv-quality-item.active {
+  color: #e50914;
+  font-weight: 700;
+}
+
+/* ── Mode Switcher (Under Player) ──────────────────────────────────────────── */
+.livetv-mode-switcher {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.livetv-mode-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.livetv-mode-tab:hover {
+  color: #fff;
+}
+
+.livetv-mode-tab.active {
+  background: #e50914;
+  color: #fff;
+  box-shadow: 0 3px 12px rgba(229, 9, 20, 0.45);
+}
+
+/* ── Main Sports Categories (ALL IN ONE SINGLE LINE!) ──────────────────────── */
+.livetv-hub-section-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #e50914;
+  margin-bottom: 8px;
+}
+
+.livetv-cat-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.livetv-cat-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.2px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 9px 6px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  user-select: none;
+  min-width: 0;
+}
+
+.livetv-cat-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.livetv-cat-card.active {
+  background: #e50914;
+  border-color: #ff3b47;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(229, 9, 20, 0.45);
+}
+
+.livetv-cat-logo {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.livetv-cat-name {
+  font-size: 12px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Subcategories Bar (Clean wrapping pills) ──────────────────────────────── */
+.livetv-subcat-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.livetv-subcat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.livetv-subcat-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.livetv-subcat-pill.active {
+  background: #e50914;
+  border-color: #ff3b47;
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(229, 9, 20, 0.45);
+}
+
+.livetv-subcat-badge {
+  font-size: 9px;
+  font-weight: 800;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RIGHT COLUMN: Independent Scrollable Channels Pane (Smaller, Compact)
+   ══════════════════════════════════════════════════════════════════════════ */
+.livetv-right-col {
+  flex: 1.1;
+  min-width: 360px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Right Header */
+.livetv-right-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.livetv-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 6px 10px;
+  flex: 1;
+  max-width: 260px;
+  transition: border-color 0.2s ease;
+}
+
+.livetv-search-bar:focus-within {
+  border-color: #e50914;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.25);
+}
+
+.livetv-search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 12px;
+  width: 100%;
+}
+
+.livetv-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.livetv-search-clear {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.livetv-search-clear:hover {
+  color: #fff;
+}
+
+.livetv-channel-count-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 4px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+/* Channels Scroll Area */
+.livetv-channels-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  contain: layout style;
+}
+
+.livetv-channels-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.livetv-channels-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+}
+
+/* ── Mode-based Channel Layouts ─────────────────────────────────────────── */
+
+/* 1. Sports Mode: Exactly ONE Channel Per Row (1 Column) */
+.livetv-grid.sports-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.livetv-grid.sports-mode .livetv-channel-card {
+  width: 100%;
+  padding: 10px 14px;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+.livetv-grid.sports-mode .livetv-channel-logo-wrap {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 4px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.livetv-grid.sports-mode .livetv-channel-name {
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+
+/* 2. 24/7 TV Mode: Exactly THREE Channels Per Row (3 Columns) */
+.livetv-grid.tv-mode {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.livetv-grid.tv-mode .livetv-channel-card {
+  padding: 8px 10px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.livetv-grid.tv-mode .livetv-channel-logo-wrap {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  padding: 3px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.livetv-grid.tv-mode .livetv-channel-name {
+  font-size: 11.5px;
+}
+
+.livetv-grid.tv-mode .livetv-channel-group {
+  font-size: 9.5px;
+}
+
+/* Shared Channel Card Base */
+.livetv-channel-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #1a1726;
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.livetv-channel-card:hover {
+  background: #252238;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.livetv-channel-card.active {
+  background: #261a2c;
+  border-color: #e50914;
+  box-shadow: 0 0 16px rgba(229, 9, 20, 0.5);
+}
+
+.livetv-channel-logo-wrap {
+  background: #ffffff;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.livetv-channel-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.livetv-channel-fallback-icon {
+  font-size: 18px;
+  color: rgba(17, 24, 39, 0.45);
+}
+
+.livetv-channel-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.livetv-channel-name {
+  font-weight: 700;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 2px;
+}
+
+.livetv-channel-card.active .livetv-channel-name {
+  color: #ff5252;
+}
+
+.livetv-channel-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.livetv-channel-group {
+  color: rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.livetv-playing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.livetv-visualizer-bar {
+  width: 3px;
+  background: #e50914;
+  border-radius: 2px;
+  animation: visualizer 0.8s infinite ease-in-out alternate;
+}
+
+.livetv-visualizer-bar:nth-child(1) { height: 7px; animation-delay: 0.1s; }
+.livetv-visualizer-bar:nth-child(2) { height: 13px; animation-delay: 0.25s; }
+.livetv-visualizer-bar:nth-child(3) { height: 9px; animation-delay: 0.4s; }
+
+@keyframes visualizer {
+  0% { transform: scaleY(0.4); }
+  100% { transform: scaleY(1.2); }
+}
+
+.livetv-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 13px;
+}
+

@@ -1,0 +1,467 @@
+/* Adult Video Player - EXACT MOVIEBOX UI COPY */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.adult-video-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+  border-radius: 12px;
+  -webkit-user-select: none;
+  user-select: none;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.adult-video-player.fullscreen {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.adult-video-element {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #000;
+  outline: none;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+/* Loading Spinner */
+.adult-loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.adult-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(255, 0, 0, 0.15);
+  border-top-color: #ff0000;
+  border-radius: 50%;
+  animation: adult-spin 1s linear infinite;
+}
+
+@keyframes adult-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Play Overlay */
+.adult-play-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  gap: 14px;
+}
+
+.adult-play-btn {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s;
+  backdrop-filter: blur(4px);
+  position: relative;
+}
+
+.adult-play-btn::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 14px 0 14px 26px;
+  border-color: transparent transparent transparent #fff;
+  margin-left: 5px;
+  position: absolute;
+}
+
+.adult-play-overlay:hover .adult-play-btn {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.08);
+}
+
+/* Controls Bar */
+.adult-controls-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.3s;
+}
+
+.adult-controls-bar.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.adult-cb-gradient {
+  height: 140px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.7) 40%, transparent);
+  pointer-events: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+/* Progress Bar */
+.adult-progress-wrap {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  padding: 14px 24px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.adult-progress-wrap:hover {
+  height: 6px;
+}
+
+.adult-progress-bg {
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  right: 24px;
+  height: 4px;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.adult-progress-buffered {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.adult-progress-filled {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: #e50914;
+  border-radius: 2px;
+}
+
+.adult-progress-thumb {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e50914;
+  transform: translate(-50%, -50%);
+  display: none;
+  z-index: 3;
+  box-shadow: 0 0 6px rgba(229, 9, 20, 0.5);
+  pointer-events: none;
+}
+
+.adult-progress-wrap:hover .adult-progress-thumb {
+  display: block;
+}
+
+/* Progress Tooltip with Mini Preview */
+.adult-progress-tooltip {
+  position: absolute;
+  bottom: 36px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 2000;
+}
+
+.adult-tooltip-time {
+  background: rgba(10, 14, 24, 0.95);
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  order: 2;
+}
+
+.adult-tooltip-preview {
+  width: 240px;
+  height: 135px;
+  background: #000;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.9);
+  order: 1;
+}
+
+/* Bottom Controls Row */
+.adult-bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 24px 14px;
+  z-index: 2;
+  position: relative;
+}
+
+.adult-bl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.adult-bc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+  margin-top: -6px;
+}
+
+.adult-br {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Control Buttons */
+.adult-cb {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.adult-cb:hover {
+  color: #e50914;
+}
+
+.adult-cb svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+.adult-cb.adult-small svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Volume Controls */
+.adult-vol-group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.adult-vol-slider-wrap {
+  width: 90px;
+  overflow: hidden;
+  transition: width 0.25s ease;
+}
+
+.adult-vol-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 90px;
+  height: 36px;
+  cursor: pointer;
+  background: transparent;
+  padding: 0 4px;
+}
+
+.adult-vol-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+}
+
+.adult-vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+  margin-top: -5px;
+}
+
+.adult-vol-slider::-moz-range-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  border: none;
+}
+
+.adult-vol-slider::-moz-range-progress {
+  height: 4px;
+  background: #e50914;
+  border-radius: 2px;
+}
+
+.adult-vol-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+/* Time Display */
+.adult-time-display {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  min-width: 90px;
+}
+
+/* Title Text */
+.adult-title-text {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* Quality Selector */
+.adult-quality-wrap {
+  position: relative;
+}
+
+.adult-quality-btn {
+  width: auto;
+  padding: 5px 8px !important;
+  font-size: 12px !important;
+  min-width: 36px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.adult-quality-dropdown {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  background: linear-gradient(135deg, #141829, #090c16);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 6px 0;
+  z-index: 1600;
+  min-width: 70px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+}
+
+.adult-quality-opt {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.12s;
+}
+
+.adult-quality-opt:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.adult-quality-opt.active {
+  color: #e50914;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .adult-vol-slider-wrap {
+    width: 50px;
+  }
+  
+  .adult-vol-slider {
+    width: 50px !important;
+  }
+  
+  .adult-time-display {
+    font-size: 10px;
+    min-width: auto;
+  }
+  
+  .adult-bc {
+    display: none;
+  }
+  
+  .adult-bl {
+    gap: 6px;
+  }
+  
+  .adult-br {
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-end;
+  }
+  
+  .adult-cb.adult-small svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .adult-bottom-row {
+    padding: 4px 12px 12px;
+    gap: 6px;
+  }
+}

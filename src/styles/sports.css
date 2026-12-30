@@ -1,0 +1,849 @@
+/* ── Cineflix Desktop SPORTFLIX Sports Section ─────────────────────────── */
+
+.sf-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text, #fff);
+  box-sizing: border-box;
+}
+
+.sf-header {
+  flex-shrink: 0;
+  padding: 14px 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: none;
+  background: transparent;
+}
+
+/* Single Top Row: SPORTFLIX Logo | Servers | Search | Refresh */
+.sf-top-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+
+.sf-logo {
+  display: inline-flex;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.sf-logo-sport {
+  color: #ffffff;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3.5px #22c55e;
+  text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.65);
+}
+
+.sf-logo-flix {
+  color: #e50914;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3.5px #f97316;
+  text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.65);
+}
+
+.sf-servers-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.sf-chip {
+  position: relative;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 10px;
+  background: var(--surface2);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  overflow: hidden;
+  user-select: none;
+  transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease, transform 0.08s ease;
+}
+.sf-chip:active {
+  transform: scale(0.96);
+}
+
+.sf-chip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(229, 9, 20, 0.55), #e50914, rgba(229, 9, 20, 0.55), transparent);
+}
+
+.sf-chip::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(180deg, rgba(229, 9, 20, 0.22), transparent);
+  pointer-events: none;
+}
+
+.sf-chip:hover {
+  background: var(--surface2);
+  border-color: rgba(229, 9, 20, 0.6);
+  color: #fff;
+}
+
+.sf-chip.active {
+  background: rgba(229, 9, 20, 0.15);
+  border: 1px solid #e50914;
+  color: #fff;
+  font-weight: 800;
+}
+
+.sf-search-box {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  background: var(--surface2);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 11px;
+  padding: 0 12px;
+  height: 36px;
+}
+
+.sf-search-box:focus-within {
+  border-color: #e50914;
+}
+
+.sf-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 13px;
+  padding: 0 8px;
+}
+
+.sf-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.sf-search-clear {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+}
+
+.sf-refresh-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--surface2);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.sf-refresh-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #e50914, transparent);
+}
+
+.sf-refresh-btn:hover {
+  border-color: #e50914;
+  background: var(--surface2);
+}
+
+.sf-spin {
+  animation: sfSpinAnim 0.75s linear infinite;
+  color: #e50914;
+}
+
+@keyframes sfSpinAnim {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.sf-categories-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 2px 0;
+}
+
+.sf-cat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  min-width: 58px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.76);
+  user-select: none;
+  transition: transform 0.08s ease;
+}
+.sf-cat-item:active {
+  transform: scale(0.95);
+}
+
+.sf-cat-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface2);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.sf-cat-circle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 11px;
+  background: linear-gradient(180deg, rgba(229, 9, 20, 0.24), transparent);
+}
+
+.sf-cat-item.active .sf-cat-circle {
+  background: rgba(229, 9, 20, 0.15);
+  border: 1px solid #e50914;
+}
+
+.sf-cat-label {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.sf-cat-item.active .sf-cat-label {
+  color: #fff;
+  font-weight: 800;
+}
+
+.sf-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Main Content Body ───────────────────────────────────────────────────── */
+.sf-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 32px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  contain: layout style;
+}
+
+.sf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+  contain: layout style;
+}
+
+/* ── SportsMatchCard (Taller Vertically, Mobile App Design) ──────────────── */
+.sf-card {
+  position: relative;
+  min-height: 230px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: 260px;
+}
+
+.sf-card:hover {
+  background: var(--surface2);
+  border-color: #e50914;
+}
+
+.sf-card.pinned {
+  border: 1px solid rgba(229, 9, 20, 0.72);
+}
+
+.sf-card-accent {
+  height: 2.5px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(229, 9, 20, 0.55), #e50914, rgba(229, 9, 20, 0.55), transparent);
+}
+
+.sf-card.pinned .sf-card-accent {
+  height: 3.5px;
+  background: linear-gradient(90deg, rgba(229, 9, 20, 0.25), #ff3b30, #e50914, #ff3b30, rgba(229, 9, 20, 0.25));
+}
+
+.sf-card-inner {
+  padding: 14px 16px 15px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, transparent 18%, transparent 82%, rgba(255, 255, 255, 0.05) 100%),
+    linear-gradient(180deg, transparent 55%, rgba(229, 9, 20, 0.12) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  flex: 1;
+}
+
+.sf-card-league {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.sf-card-league img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.sf-teams-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.sf-team-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+}
+
+.sf-team-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.sf-team-abbr {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.sf-team-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.sf-team-score-sub {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.sf-center-col {
+  min-width: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.sf-score-box {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.4px;
+}
+
+.sf-live-pill {
+  background: #e50914;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.sf-ended-pill {
+  background: #2b2b33;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.sf-vs-text {
+  color: #e50914;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.sf-time-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.sf-pills-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.sf-stream-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface2);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.15s ease;
+}
+
+.sf-stream-pill::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(229, 9, 20, 0.7), transparent);
+}
+
+.sf-stream-pill:hover,
+.sf-stream-pill.active {
+  background: #b91c1c;
+  border-color: #ef4444;
+}
+
+.sf-type-tag {
+  font-size: 8px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: #fff;
+}
+
+.sf-type-tag.hls { background: #15803d; }
+.sf-type-tag.dash { background: #e50914; }
+
+.sf-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 20px;
+  color: rgba(255, 255, 255, 0.65);
+  gap: 10px;
+  text-align: center;
+}
+
+/* ── Dedicated Full-Page Sports Player View ──────────────────────────────── */
+.sf-player-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  background: var(--bg);
+  color: var(--text, #fff);
+  padding: 14px 22px 36px;
+  gap: 16px;
+  box-sizing: border-box;
+  contain: layout style;
+}
+
+.sf-player-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sf-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: var(--surface2);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sf-back-btn:hover {
+  border-color: #e50914;
+  background: rgba(229, 9, 20, 0.15);
+}
+
+.sf-cinema-wrap {
+  position: relative;
+  width: 100%;
+  max-height: 540px;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+  contain: layout style;
+}
+
+.sf-player-page .sf-cinema-wrap {
+  height: clamp(320px, 54vw, 540px);
+  max-height: none;
+  aspect-ratio: auto;
+  contain: layout paint style;
+  transform: translateZ(0);
+}
+
+.sf-cinema-wrap:fullscreen,
+.sf-player-page .sf-cinema-wrap:fullscreen {
+  height: 100vh;
+  max-height: 100vh;
+  border-radius: 0;
+  border: none;
+}
+
+.sf-cinema-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.sf-controls-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 25%, transparent 68%, rgba(0, 0, 0, 0.88) 100%);
+  padding: 14px 18px;
+  transition: opacity 0.22s ease;
+}
+
+.sf-controls-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sf-ctrl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sf-ctrl-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sf-timeline-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sf-seekbar {
+  flex: 1;
+  accent-color: #e50914;
+  cursor: pointer;
+  height: 4px;
+}
+
+.sf-ctrl-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sf-ctrl-left,
+.sf-ctrl-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sf-icon-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  height: 34px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.sf-icon-btn:hover {
+  color: #fff;
+}
+
+.sf-icon-btn svg {
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8));
+}
+
+.sf-quality-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.3px;
+}
+
+.sf-center-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: rgba(12, 14, 20, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 15;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.2s ease;
+}
+
+.sf-center-play-btn:hover {
+  background: rgba(229, 9, 20, 0.88);
+  border-color: #e50914;
+}
+
+.sf-buffering-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 18;
+  pointer-events: none;
+}
+
+.sf-buf-ring {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sf-buf-spinner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.14);
+  border-top-color: #e50914;
+  animation: sfSpinAnim 0.85s linear infinite;
+}
+
+.sf-buf-logo {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  animation: sfPulseLogo 1.4s ease-in-out infinite;
+}
+
+@keyframes sfPulseLogo {
+  0%, 100% { opacity: 0.78; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+.sf-event-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+
+.sf-event-row.right {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.sf-event-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #252238;
+  flex-shrink: 0;
+}
+
+.sf-popup-wrap {
+  position: relative;
+}
+
+.sf-popup-menu {
+  position: absolute;
+  bottom: 40px;
+  right: 0;
+  min-width: 165px;
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 6px;
+  z-index: 40;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8);
+}
+
+.sf-popup-item {
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sf-popup-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sf-popup-item.active {
+  background: rgba(229, 9, 20, 0.25);
+  color: #fff;
+}
+
+.sf-stats-card {
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sf-player-nav,
+.sf-player-page > .sf-pills-row,
+.sf-player-page > .sf-section-heading,
+.sf-player-page > .sf-grid {
+  flex-shrink: 0;
+}
+
+.sf-events-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11.5px;
+}
+
+.sf-section-heading {
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  margin-top: 4px;
+}
+
